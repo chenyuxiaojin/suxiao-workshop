@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2458e7">
+  <meta name="description" content="填写工作要点，按固定模板整理、修改并复制周报。速效工坊，内容在浏览器内处理的轻量办公工具。">
+  <title>工作周报整理器 · 速效工坊</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232458e7'/%3E%3Cpath d='M22 7 11 22h8l-1 11 12-17h-9z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-13h-7z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="速效工坊首页"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span><span>速效工坊<small>让重复工作，轻一点</small></span></a>
+      <span class="header-label">你的日常办公工具箱</span>
+      <button class="button button-quiet help-button" id="helpButton" type="button"><span class="question-mark" aria-hidden="true">?</span>使用说明</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="breadcrumb"><span>效率工具</span><span aria-hidden="true">/</span><span>工作周报</span></div>
+    <section class="page-intro" aria-labelledby="pageTitle">
+      <div><div class="title-row"><h1 id="pageTitle">工作周报整理器</h1><span class="version-label">01 / 办公记录</span></div><p>写下工作要点，把这一周整理清楚。</p></div>
+      <ol class="steps" aria-label="使用步骤"><li><span>1</span>填写要点</li><li class="step-line" aria-hidden="true"></li><li><span>2</span>整理周报</li><li class="step-line" aria-hidden="true"></li><li><span>3</span>复制使用</li></ol>
+    </section>
+
+    <div class="storage-warning" id="storageWarning" role="alert" hidden></div>
+    <div class="workspace">
+      <section class="input-panel" aria-labelledby="inputHeading">
+        <div class="panel-header"><div class="panel-heading"><span class="section-index">01</span><h2 id="inputHeading">填写工作要点</h2></div><button class="button button-small button-soft" id="exampleButton" type="button"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>试用示例</button></div>
+        <form id="reportForm" novalidate>
+          <div class="form-body">
+            <div class="basics">
+              <label class="field-label" for="title">周报标题</label>
+              <input id="title" name="title" type="text" value="工作周报" placeholder="工作周报" autocomplete="off">
+              <div class="date-label-row"><span class="field-label" id="dateLabel">日期范围</span><button class="text-button" id="thisWeekButton" type="button">回到本周</button></div>
+              <div class="date-range" role="group" aria-labelledby="dateLabel"><input id="startDate" name="startDate" type="date" aria-label="开始日期" required><span aria-hidden="true">至</span><input id="endDate" name="endDate" type="date" aria-label="结束日期" required></div>
+              <p class="field-error" id="dateError" role="alert" hidden></p>
+            </div>
+            <div class="content-section">
+              <div class="field-title"><label class="field-label" for="completed"><span class="field-number">01</span>本周完成事项 <span class="required-tag">必填</span></label><span class="line-count" id="completedCount">0 条</span></div>
+              <textarea id="completed" name="completed" class="notes-input" rows="3" placeholder="例如：整理本月客户反馈，完成问题分类&#10;每行写一件事，想到什么就记下来。" aria-describedby="completedError" required></textarea>
+              <p class="field-error" id="completedError" role="alert" hidden>先写下一件本周完成的工作。</p>
+            </div>
+            <div class="content-section">
+              <div class="field-title"><label class="field-label" for="achievements"><span class="field-number">02</span>工作成果 <span class="optional-tag">选填</span></label><span class="line-count" id="achievementsCount">0 条</span></div>
+              <textarea id="achievements" name="achievements" class="notes-input" rows="2" placeholder="例如：汇总 32 条反馈，归纳出 3 类常见问题"></textarea>
+            </div>
+            <div class="content-section">
+              <div class="field-title"><label class="field-label" for="issues"><span class="field-number">03</span>遇到的问题 <span class="optional-tag">选填</span></label><span class="line-count" id="issuesCount">0 条</span></div>
+              <textarea id="issues" name="issues" class="notes-input" rows="2" placeholder="记录卡点，或需要同事协助的地方"></textarea>
+            </div>
+            <div class="content-section">
+              <div class="field-title"><label class="field-label" for="nextWeek"><span class="field-number">04</span>下周计划 <span class="optional-tag">选填</span></label><span class="line-count" id="nextWeekCount">0 条</span></div>
+              <textarea id="nextWeek" name="nextWeek" class="notes-input" rows="2" placeholder="列出下周要推进的事情，每行一条"></textarea>
+            </div>
+          </div>
+          <div class="form-actions"><div class="action-note"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>保留原意，只整理结构</div><button class="button button-primary" id="generateButton" type="submit">整理周报<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-labelledby="previewHeading">
+        <div class="preview-toolbar"><div class="panel-heading"><span class="section-index">02</span><h2 id="previewHeading">周报预览</h2></div><span class="preview-badge" id="previewBadge">等待整理</span></div>
+        <div class="preview-note"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span id="previewHint">整理后可以在这里直接修改文稿</span></div>
+        <div class="paper-frame">
+          <div class="paper" id="paper">
+            <div class="paper-heading" aria-hidden="true"><span>WEEKLY REPORT</span><span id="paperDate">本周工作记录</span></div>
+            <div class="empty-preview" id="emptyPreview"><div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div><h3>这一周，值得好好记录</h3><p>写下工作要点，点击「整理周报」<br>一份清楚、有条理的周报就准备好了。</p><button class="text-button" id="emptyExampleButton" type="button">先用示例试一试 <span aria-hidden="true">↗</span></button><div class="empty-outline" aria-hidden="true"><div><span>本周完成事项</span><i></i><i></i></div><div><span>工作成果</span><i></i></div><div><span>下周计划</span><i></i></div></div></div>
+            <textarea id="reportOutput" class="report-output" aria-label="周报成稿，可直接编辑" spellcheck="false" hidden></textarea>
+            <div class="paper-footer"><span>速效工坊 / 工作周报</span><span id="wordCount">0 字</span></div>
+          </div>
+        </div>
+        <div class="copy-error" id="copyError" role="alert" hidden>暂时无法自动复制。已选中成稿，请按 <kbd id="copyShortcut">⌘ C</kbd> 复制。</div>
+        <div class="preview-actions"><span id="reportState">填写完成后，整理成稿</span><button class="button button-copy" id="copyButton" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyButtonLabel">复制周报</span></button></div>
+      </section>
+    </div>
+
+    <footer class="workspace-footer"><div class="save-group"><span class="save-status" id="saveStatus" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="saveText">填写后自动保存</span></span><span class="save-detail">草稿仅保存在当前浏览器</span></div><button class="button button-quiet reset-button" id="resetButton" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>清空重填</button></footer>
+    <div class="bottom-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>本地处理 · 无需登录 · 内容不上传</div>
+  </main>
+
+  <dialog id="confirmDialog" class="modal" aria-labelledby="confirmTitle" aria-describedby="confirmDescription"><div class="modal-body"><span class="modal-kicker">操作确认</span><h2 id="confirmTitle">确认替换当前内容？</h2><p id="confirmDescription"></p><div class="modal-actions"><button class="button button-secondary" id="cancelConfirm" type="button">取消</button><button class="button button-primary" id="acceptConfirm" type="button">确认</button></div></div></dialog>
+  <dialog id="helpDialog" class="modal help-modal" aria-labelledby="helpTitle"><div class="modal-body"><div class="help-heading"><span class="modal-kicker">速效工坊 · 使用说明</span><button class="icon-button" id="closeHelp" type="button" aria-label="关闭使用说明"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><h2 id="helpTitle">三步，整理好一份周报</h2><ol class="help-steps"><li><strong>写下工作要点</strong><p>每行一条。“本周完成事项”必填，其余章节可留空。</p></li><li><strong>整理并检查</strong><p>按固定模板归类排版，空白章节自动省略。成稿可以直接编辑；修改左侧内容后，需再次点击“整理周报”。</p></li><li><strong>复制到常用工具</strong><p>点击“复制周报”，粘贴到聊天窗口或文档中即可使用。</p></li></ol><div class="help-storage"><strong>关于草稿</strong><p>只保留当前一份草稿，自动保存在这个浏览器中。请使用同一浏览器、同一地址打开；切换设备、清除浏览器数据或结束无痕浏览后，草稿不会随行。重要周报请及时复制保存。</p><p>“试用示例”使用虚构内容。断网也可以整理周报。</p></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">请启用浏览器的 JavaScript，以填写、整理和保存周报。</p></noscript>
+</body>
+</html>
