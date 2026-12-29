@@ -55,4 +55,4 @@
 
 ## 许可
 
-作者有权许可的软件代码及配套使用文档采用 [MIT License](LICENSE)：允许免费使用、修改、分发和商用；分发代码或其重要部分时，保留版权声明与许可全文。 内容与第三方许可范围见 [NOTICE.md](NOTICE.md)。
+作者有权许可的软件代码及配套使用文档采用 [PolyForm Noncommercial 1.0.0](LICENSE)：个人、学习等非商业用途可免费使用、修改、分发；商用需先取得作者同意。分发时附上许可全文或其网址，并保留 LICENSE 开头的 Required Notice。 内容与第三方许可范围见 [NOTICE.md](NOTICE.md)。
